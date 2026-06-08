@@ -133,7 +133,7 @@ private:
     Obstacle* bonus;
     Background* background;
     int score = 0;
-    float gameSpeed = 0.3f;
+    float gameSpeed = 0.4f;
 
 public:
     Game() : window(VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT), "Car Racing") {
@@ -236,9 +236,9 @@ void showStartScreen() {
     }
 
 void update() {
-    if (score > 10) gameSpeed = 0.5;
-    if (score > 40) gameSpeed = 0.8;
-    if (score > 70) gameSpeed = 0.9;
+    if (score > 10) gameSpeed = 0.1f;
+    if (score > 40) gameSpeed = 0.2f;
+    if (score > 70) gameSpeed = 0.3f;
 
     for (auto obs : obstacles) obs->speed = gameSpeed;
     bonus->speed = gameSpeed;
